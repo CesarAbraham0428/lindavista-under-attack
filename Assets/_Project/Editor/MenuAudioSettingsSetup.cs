@@ -67,11 +67,11 @@ public static class MenuAudioSettingsSetup
         }
         library.tracks = new[]
         {
-            AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "Audio/Music/Instrumental Cartel de Santa Suena mamalona.mp3"),
-            AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "Audio/Music/Duro 2 Horas (Instrumental) - Faraon Love Shady.mp3")
+            AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "Audio/Music/Calles_de_Noche.wav"),
+            AssetDatabase.LoadAssetAtPath<AudioClip>(Root + "Audio/Music/Barrio_en_Alerta.wav")
         };
-        library.titles = new[] { "SUENA MAMALONA", "DURO 2 HORAS" };
-        library.artists = new[] { "Cartel de Santa", "Faraón Love Shady" };
+        library.titles = new[] { "CALLES DE NOCHE", "BARRIO EN ALERTA" };
+        library.artists = new[] { "Original creada con IA", "Original creada con IA" };
         if (library.tracks[0] == null || library.tracks[1] == null) throw new System.InvalidOperationException("Both menu tracks must exist in Audio/Music.");
         foreach (var clip in library.tracks)
         {
