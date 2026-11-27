@@ -26,7 +26,7 @@ Las tres ranuras están disponibles desde el inicio para cada personaje. `Charac
 | --- | --- | --- | --- | --- |
 | `1` | Pistola | 12 / 1,20 s | Escopeta | 6 / 2,00 s |
 | `2` | Metralleta | 30 / 1,20 s | Francotirador | 5 / 2,20 s |
-| `3` | Lanzacohetes | 2 / 1,20 s | Lanzagranadas | 2 / 2,00 s |
+| `3` | Lanzacohetes | 2 / 1,20 s | Lanzagranadas | 4 / 2,00 s |
 
 La munición es finita y se guarda por personaje y ranura. El contador total incluye las balas que todavía están en el cargador: cada disparo descuenta una unidad del total y del cargador; recargar no vuelve a descontarlas. Cambiar de arma conserva las balas del cargador durante la partida. Una partida nueva rellena cada cargador hasta su capacidad, limitada por el total persistido.
 
@@ -34,9 +34,9 @@ La munición es finita y se guarda por personaje y ranura. El contador total inc
 | --- | --- | --- | --- | --- |
 | `1` | 48 | 60 | +12 | 10 monedas |
 | `2` | 90 | 180 | +30 | 20 monedas |
-| `3` | 6 | 12 | +2 | 35 monedas |
+| `3` | 6 | 12 (Marco) / 20 (César) | +2 | 35 monedas |
 
-Estos valores de `ShopBalance` son iguales para ambos personajes, aunque sus armas y cargadores difieran. La tienda exige espacio para el paquete completo; no vende paquetes parciales. Saldo y niveles desbloqueados son compartidos; vida, velocidad, mejoras de armas y munición pertenecen a cada personaje.
+Estos valores de `ShopBalance` son iguales para ambos personajes, salvo la capacidad de la ranura 3, aunque sus armas y cargadores difieran. La tienda exige espacio para el paquete completo; no vende paquetes parciales. Saldo y niveles desbloqueados son compartidos; vida, velocidad, mejoras de armas y munición pertenecen a cada personaje.
 
 ## Pastillas de vida
 

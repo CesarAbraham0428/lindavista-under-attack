@@ -1,6 +1,6 @@
 # LINDAVISTA: UNDER ATTACK
 
-**LINDAVISTA — UNDER ATTACK** es un prototipo de acción 2D de desplazamiento lateral ambientado en las calles de Linda Vista. Permite elegir a Marco o César, combatir con pistola y mejorarla recogiendo monedas enemigas. El proyecto también prepara variantes visuales del mismo nivel para distintos horarios.
+**LINDAVISTA — UNDER ATTACK** es un prototipo de acción 2D de desplazamiento lateral ambientado en las calles de Linda Vista. Permite elegir a Marco o César, combatir con tres armas por personaje y mejorarlas con las monedas que sueltan los enemigos. El proyecto también prepara variantes visuales del mismo nivel para distintos horarios.
 
 Esta documentación describe lo que está implementado hoy en las escenas y scripts. Distingue los sistemas jugables de los elementos que por ahora son decoración o contenido de prueba.
 
@@ -19,6 +19,7 @@ La antigua escena de laboratorio `Testing` se eliminó; las pruebas se hacen en 
 - [Escenas y flujo](Docs/escenas-y-flujo.md): recorrido entre menús y `Gameplay`.
 - [Controles](Docs/controles.md): teclado, mouse y controles táctiles que existen actualmente.
 - [Adaptación a Android](Docs/adaptacion-android.md): configuración Android, controles, rendimiento y resultados de la validación del 17 de octubre; sin generar APK por indicación del usuario.
+- [Versión web](Docs/web.md): publicación en itch.io, guardado en WebGL y ajustes de la plataforma.
 - [Móvil y rendimiento](Docs/movil-y-rendimiento.md): detalle de guardado agrupado, optimizaciones y herramientas de comprobación.
 - [Revisión de rendimiento del 17 de octubre](Docs/rendimiento-2026-10-17.md): mediciones antes/después en el Editor, cambios, riesgos y verificaciones pendientes en dispositivo.
 - [Rendimiento en Windows del 18 de octubre](Docs/rendimiento-escritorio-2026-10-18.md): escala de render, cadencia, URP y texturas en PC, cierre de pendientes de Android y build de Windows.
@@ -31,9 +32,9 @@ La antigua escena de laboratorio `Testing` se eliminó; las pruebas se hacen en 
 ## Estado resumido
 
 - `Gameplay` abre con una vista de la oleada en el tramo 5 y desplaza la cámara hacia la entrada; los enemigos avanzan paulatinamente hacia el jugador. El nivel elegido define los tipos y cantidades mediante prefabs reutilizables.
-- Los HUD de vida, monedas y pistola se construyen durante Play Mode en `Gameplay`. La pistola tiene dos mejoras; la tienda se abre desde el menú y el resultado de la partida.
+- Los HUD de vida, monedas y armas se construyen durante Play Mode en `Gameplay`. La tienda se abre desde el menú y desde las pantallas de resultado.
 - Baches, grafitis, muros agrietados y marcas de impactos forman parte del arte colocado en la escena. Los grupos ambientales `Daño_Nivel_2` a `Daño_Nivel_4` también son visuales: actualmente no infligen daño.
-- La tienda permite mejorar la pistola de 2 a 3 y 4 de daño. El saldo, las mejoras y los niveles completados se guardan entre partidas.
+- La tienda vende mejoras de daño, vida y velocidad, munición y pastillas de vida. El saldo, las compras y los niveles completados se guardan entre partidas.
 
 ## Convención de prueba
 

@@ -22,7 +22,7 @@ No se cambian la cadencia, el consumo de munición, el daño ni las mejoras de l
 - Si el jugador queda detrás, continúan hacia la entrada sin girarse para dispararle. Sin un objetivo válido también siguen defendiendo esa ruta.
 - Pausa, tienda, muerte y resultado detienen o cancelan las acciones correspondientes.
 
-El nivel 4 y las instancias sueltas de `Testing` no reciben automáticamente el movimiento táctico. Conservan su comportamiento anterior, con las protecciones compartidas de pausa y final de partida. No se aumentan daño, vida ni cadencia enemigos.
+El spawner activa el movimiento táctico en los enemigos de todas las oleadas. No se aumentan daño, vida ni cadencia enemigos.
 
 ## Comprobaciones
 

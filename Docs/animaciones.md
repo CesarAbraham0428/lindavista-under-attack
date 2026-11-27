@@ -29,4 +29,4 @@ Los controladores de `Enemy1` a `Enemy4` usan `IsMoving` y triggers de ataque, d
 
 `BasicEnemy` actualiza `IsMoving` durante el acercamiento y lanza `Attack` cuando llega a distancia de ataque. `EnemyHealth` lanza `TakeDamage` o `Defeat` según corresponda.
 
-Los sprites y el controlador de `BossTruck` (reposo, caminar, disparo, daño y derrota) existen en el repositorio, pero no se encontró una instancia de ese jefe en `Gameplay` o `Testing`.
+Los sprites y el controlador de `BossTruck` (reposo, caminar, disparo, daño y derrota) se usan en el [nivel 4](Level4.md): el spawner crea el jefe en `Gameplay` al terminar la oleada.

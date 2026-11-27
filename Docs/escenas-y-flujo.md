@@ -13,7 +13,7 @@ MainMenu → CharacterSelection → Gameplay
 ### `MainMenu`
 
 - El botón **Jugar** abre `CharacterSelection`.
-- **Tienda** abre las mejoras de daño de la pistola usando el saldo guardado.
+- **Tienda** abre las compras de armas, vida, velocidad y pastillas usando el saldo guardado.
 - **Ajustes** muestra el control de volumen general. El valor se aplica a `AudioListener.volume` y se guarda con PlayerPrefs bajo `Lindavista.MasterVolume`.
 - Los botones de regreso cierran los paneles; desde la selección se vuelve a `MainMenu`.
 
@@ -32,7 +32,7 @@ MainMenu → CharacterSelection → Gameplay
 - Los HUD de vida, saldo y pistola se crean en tiempo de ejecución para el jugador activo.
 - **Inicio y oleada:** la cámara abre en el tramo 5 para mostrar solo tres enemigos separados por 3 unidades, luego hace un paneo hacia la entrada. Al empezar el paneo, `E5_Enemigos` libera esos enemigos uno por uno; después crea el resto de la oleada gradualmente desde el extremo derecho de la formación inicial. El intervalo mínimo es de 3,2 segundos y se espera a que haya 3 unidades libres alrededor del punto de aparición. Los enemigos avanzan hacia la posición inicial del jugador (X=-6,72 en la escena actual). El personaje queda bloqueado durante la presentación. Los conteos y prefabs se conservan para los cuatro niveles; la cantidad inicial, separación, intervalo y espacio libre se configuran en el Inspector del spawner.
 - **Derrota:** la salud del personaje en cero o la llegada de un enemigo a la posición inicial activan la pantalla de derrota. Se bloquean las acciones y se puede reiniciar `Gameplay` o salir a `MainMenu`.
-- **Victoria:** tras la última muerte y la liberación completa de la oleada se permite recoger monedas; **FINALIZAR NIVEL** guarda la finalización y desbloquea el siguiente nivel. Los resultados incluyen acceso a las mejoras de pistola.
+- **Victoria:** tras la última muerte y la liberación completa de la oleada se permite recoger monedas; **FINALIZAR NIVEL** guarda la finalización y desbloquea el siguiente nivel. Los resultados incluyen acceso a la tienda.
 - Consulta [Progresión](progresion-nivel-1.md) para el guardado y las recompensas.
 
 ## Convención de desarrollo

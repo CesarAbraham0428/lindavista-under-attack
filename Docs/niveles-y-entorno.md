@@ -23,9 +23,9 @@ La escena también contiene seis objetos de bache (`bache1` a `bache6`), arte de
 
 Al entrar a `Gameplay`, la cámara presenta primero la composición de enemigos del tramo 5 y luego recorre el escenario hacia la entrada del jugador. El spawner libera a los enemigos de uno en uno mientras la cámara vuelve; todos avanzan automáticamente hacia X=-6,72. Las cantidades por nivel se configuran en `E5_Enemigos`, y los niveles posteriores agregan tipos de enemigo y aumentan la oleada.
 
-El nivel 2 mantiene seis enemigos básicos, cinco con pistola y tres con escudo, pero introduce los escudos en las posiciones 5, 9 y 13, limita la oleada a seis enemigos vivos simultáneos y amplía su apertura de escudo solo en este nivel. Parámetros y pruebas en [Nivel 2](nivel-2.md).
+El nivel 2 tiene once enemigos con pistola y tres con escudo, limita la oleada a seis enemigos vivos simultáneos y amplía la apertura del escudo solo en este nivel. Parámetros y pruebas en [Nivel 2](nivel-2.md).
 
-El nivel 3 conserva seis básicos, cinco con pistola, cuatro con escudo y tres con metralleta. Introduce la metralleta en las posiciones 7, 12 y 18, limita la oleada a siete enemigos vivos y usa una apertura de escudo intermedia. Parámetros y pruebas en [Nivel 3](nivel-3.md). El nivel 1 y la configuración del nivel 4 no cambian.
+El nivel 3 tiene diez enemigos con escudo y ocho con metralleta, limita la oleada a siete enemigos vivos y usa una apertura de escudo intermedia. Parámetros y pruebas en [Nivel 3](nivel-3.md). El nivel 4 se describe en [Nivel 4](Level4.md).
 
 ## Estatura, suelo y orden de los personajes
 
@@ -40,8 +40,7 @@ la duración de los clips ni las animaciones de ataque/derrota.
 reposo, medido en el Editor. `PlaceOnGround()` alinea ese punto con el suelo sin
 reescalar el objeto ni modificar las dimensiones o el offset local del collider.
 La oleada usa **Y=-4,44 como superficie del suelo**, ya no como centro de cada
-enemigo; se elimina el desnivel alternado entre apariciones. Los cuatro actores
-de `Testing` y sus prefabs también quedan alineados en esa línea. Los distintos
+enemigo; se elimina el desnivel alternado entre apariciones. Los distintos
 pivotes hacen que sus coordenadas Y de Transform sean diferentes: eso es correcto,
 lo que debe coincidir son las suelas, no los centros de los dibujos.
 

@@ -1,6 +1,6 @@
 # LINDAVISTA: UNDER ATTACK
 
-Unity 2D side-scrolling action prototype set in Linda Vista. The repository README describes character selection (Marco or Cesar), pistol combat, enemy coin pickups and weapon upgrades, with MainMenu, CharacterSelection, Gameplay and Testing scenes.
+Unity 2D side-scrolling action prototype set in Linda Vista. The repository README describes character selection (Marco or Cesar), three weapons per character, enemy coin pickups and a shop, with MainMenu, CharacterSelection and Gameplay scenes. A Web build is published on itch.io ([Docs/web.md](Docs/web.md)).
 
 ## Platform and existing UI
 

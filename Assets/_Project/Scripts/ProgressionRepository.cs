@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+#if !UNITY_WEBGL || UNITY_EDITOR
 using System.Threading.Tasks;
+#endif
 using UnityEngine;
 
 [Serializable]
@@ -88,12 +90,14 @@ public sealed class ProgressionRepository
     private bool directorioPreparado;
     private bool writable = true;
     private ProgressionProfile profile;
-    // Disk access is serialized; sequence numbers keep an older snapshot from replacing a newer one.
-    private readonly object archivo = new();
     private long secuenciaSolicitada, secuenciaEscrita;
+#if !UNITY_WEBGL || UNITY_EDITOR
+    // Serialize writes from the main thread and the background writer.
+    private readonly object archivo = new();
     private Task escrituraEnCurso;
     private volatile bool falloEnSegundoPlano;
     private volatile string errorSegundoPlano;
+#endif
     public ProgressionProfile Snapshot => profile.Copy();
     // Las lecturas frecuentes no necesitan copiar los inventarios de ambos personajes.
     public int Monedas => profile.coins;
@@ -318,17 +322,22 @@ public sealed class ProgressionRepository
     // Al suspender o salir, una escritura en segundo plano debe terminar (o repetirse aquí).
     public bool GuardarPendientes()
     {
+#if !UNITY_WEBGL || UNITY_EDITOR
         escrituraEnCurso?.Wait();
         RecuperarFalloEnSegundoPlano();
+#endif
         return !municionPendiente || Commit(profile);
     }
 
     /// <summary>
-    /// Confirma la munición diferida sin bloquear el cuadro: el JSON se toma aquí y el disco se
-    /// escribe en otro hilo. Un fallo deja los consumos pendientes para el siguiente intento.
+    /// Guarda la munición agrupada. En Web se escribe en el hilo principal sin tareas pendientes.
     /// </summary>
     public void GuardarPendientesEnSegundoPlano()
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        // A Web player has one C# thread. Never queue work that scene unload would Wait() on.
+        GuardarPendientes();
+#else
         RecuperarFalloEnSegundoPlano();
         if (!municionPendiente || !writable || (escrituraEnCurso != null && !escrituraEnCurso.IsCompleted)) return;
         string json = JsonUtility.ToJson(profile);
@@ -346,8 +355,10 @@ public sealed class ProgressionRepository
                 falloEnSegundoPlano = true;
             }
         });
+#endif
     }
 
+#if !UNITY_WEBGL || UNITY_EDITOR
     private void RecuperarFalloEnSegundoPlano()
     {
         if (!falloEnSegundoPlano) return;
@@ -355,6 +366,7 @@ public sealed class ProgressionRepository
         municionPendiente = true;
         LastError = errorSegundoPlano;
     }
+#endif
 
     private bool Commit(ProgressionProfile next)
     {
@@ -363,7 +375,11 @@ public sealed class ProgressionRepository
         {
             string json = JsonUtility.ToJson(next);
             long secuencia = ++secuenciaSolicitada;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            Escribir(json, secuencia);
+#else
             lock (archivo) Escribir(json, secuencia);
+#endif
             profile = next;
             municionPendiente = false;
             LastError = null;
@@ -376,7 +392,7 @@ public sealed class ProgressionRepository
         }
     }
 
-    // Called with the file lock held, from the main thread or the background writer.
+    // Native callers hold the file lock. The Web player only calls from its main thread.
     private void Escribir(string json, long secuencia)
     {
         if (secuencia <= secuenciaEscrita) return;

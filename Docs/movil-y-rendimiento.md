@@ -30,6 +30,8 @@ La escritura serializa JSON compacto a un temporal. Si el principal previo era v
 
 **Límite de persistencia:** un cierre forzado puede recuperar hasta aproximadamente un segundo de munición ya consumida desde la última confirmación correcta. Si el almacenamiento falla, los pendientes permanecen en memoria hasta que un reintento tenga éxito. El agrupado no se aplica a compras ni al abono de monedas. El archivo sigue siendo `progression-v1.json`, con esquema interno de versión 2 y respaldo `.bak`; no se cambia el formato de progresión existente.
 
+En la versión web este guardado agrupado se escribe en el hilo principal; consulta [Versión web](web.md).
+
 ## Optimizaciones de combate y memoria
 
 - `Scripts/Combate/ConsultasFisicasCombate.cs` presta listas reutilizables para barridos, líneas y solapamientos, además de un conjunto para evitar daño repetido en una explosión. Las listas crecen cuando hace falta, de modo que una escena con muchos contactos no pierde impactos por llenar un array fijo. Cada consulta toma su propio contenedor, incluyendo explosiones disparadas desde otros eventos. Conserva las diferencias de máscaras entre barridos y solapamientos y la configuración de triggers.
@@ -125,7 +127,7 @@ objetivo. En el Profiler se añadieron las muestras `Lindavista.ProjectileSweep`
 con la misma resolución y oleada. Desde la [revisión de rendimiento](rendimiento-2026-10-17.md),
 el guardado periódico escribe en otro hilo, coordinado con las compras mediante un
 bloqueo y un número de secuencia; la suspensión, la salida y el cambio de escena
-siguen esperando a que el guardado termine.
+siguen esperando a que el guardado termine. La [versión web](web.md) no usa ese hilo.
 
 ## Dependencias y compilación
 
